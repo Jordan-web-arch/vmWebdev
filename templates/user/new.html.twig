@@ -1,0 +1,148 @@
+{# user/new.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Create New User{% endblock %}
+
+{% block body %}
+<div class="user-page-wrapper">
+    <div class="form-container">
+        <h2 class="form-title">{{ button_label|default('Create New User') }}</h2>
+
+        {{ form_start(form) }}
+
+        {# Email #}
+        <div class="form-group">
+            <label for="user_username">Email</label>
+            {{ form_widget(form.username, {
+                'attr': { 'class': 'form-control', 'placeholder': 'Enter email' }
+            }) }}
+            {{ form_errors(form.username) }}
+        </div>
+
+        {# Password #}
+        <div class="form-group">
+            <label for="user_plainPassword">Password</label>
+            {{ form_widget(form.plainPassword, {
+                'attr': { 'class': 'form-control', 'placeholder': 'Enter password' }
+            }) }}
+            {{ form_errors(form.plainPassword) }}
+        </div>
+
+         {# Roles #}
+        <div class="form-group">
+            <label for="user_roles">Roles</label>
+            {{ form_widget(form.roles, {
+                'attr': { 'class': 'form-control' }
+            }) }}
+            {{ form_errors(form.roles) }}
+        </div>
+
+        {# Action Buttons #}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{ button_label|default('Save') }}</button>
+            <a href="{{ path('app_user_index') }}" class="btn btn-outline">Back to List</a>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+</div>
+
+<style>
+/* PAGE WRAPPER */
+.user-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #f8f9fa;
+    padding: 2rem;
+}
+
+/* FORM CONTAINER */
+.form-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* FORM TITLE */
+.form-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 1.5rem;
+}
+
+/* FORM GROUPS */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    display: block;
+    color: #2d3436;
+}
+
+/* INPUTS */
+.form-control {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+    background: #fff;
+}
+
+.form-control:focus {
+    border-color: #83ddce;
+    box-shadow: 0 0 0 3px rgba(0,184,148,0.15);
+    outline: none;
+}
+
+/* ACTION BUTTONS */
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+}
+
+.btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s ease;
+}
+
+/* SAVE BUTTON */
+.btn-primary {
+    background: #83ddce;
+    color: #fff;
+    border: none;
+}
+.btn-primary:hover {
+    opacity: 0.88;
+}
+
+/* BACK BUTTON */
+.btn-outline {
+    background: transparent;
+    color: #83ddce;
+    border: 2px solid #83ddce;
+}
+.btn-outline:hover {
+    background: #83ddce;
+    color: #fff;
+}
+</style>
+{% endblock %}
+

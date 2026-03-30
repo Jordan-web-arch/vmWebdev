@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Management{% endblock %}
+
+{% block body %}
+<h1>User Management</h1>
+
+<table class="user-table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.roles ? user.roles|join(', ') : '' }}</td>
+            <td class="actions">
+                <a href="{{ path('app_user_show', {'id': user.id}) }}" class="btn btn-show">Show</a>
+
+                {% set can_manage_user = 'ROLE_ADMIN' in app.user.roles
+                    or (
+                        user.createdBy is not null
+                        and app.user.id == user.createdBy.id
+                        and ('ROLE_ADMIN' not in user.createdBy.roles)
+                    )
+                %}
+
+                {% if can_manage_user %}
+                    <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-edit">Edit</a>
+                    <form method="post" action="{{ path('app_user_toggle_status', {'id': user.id}) }}" style="display:inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('toggle_status' ~ user.id) }}">
+                        {% if user.isActive %}
+                            <button class="btn btn-disable" onclick="return confirm('Disable this user?');">Disable</button>
+                        {% else %}
+                            <button class="btn btn-enable" onclick="return confirm('Enable this user?');">Enable</button>
+                        {% endif %}
+                    </form>
+                {% endif %}
+
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5">No records found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_user_new') }}" class="btn-create">+ Create New User</a>
+
+<style>
+h1 {
+    color: #2d3436;
+    margin-bottom: 1.5rem;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    font-family: Arial, sans-serif;
+}
+
+.user-table th, .user-table td {
+    border: 1px solid #cfd8dc;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.user-table th {
+    background: linear-gradient(90deg, #83ddce, #77d5c5);
+    color: #13202d;
+    font-weight: 600;
+}
+
+.user-table tr:nth-child(even) {
+    background-color: #f4f7f9;
+}
+
+.user-table tr:hover {
+    background-color: #e9f6f3;
+}
+
+.actions a, .actions button {
+    padding: 6px 12px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.btn-show {
+    background-color: #3c95d8;
+    color: white;
+}
+
+.btn-edit {
+    background-color: #f3b24a;
+    color: #2d3436;
+}
+
+.btn-disable {
+    background-color: #d85c4f;
+    color: white;
+}
+
+.btn-enable {
+    background-color: #45a863;
+    color: white;
+}
+
+.btn-create {
+    display: inline-block;
+    background: linear-gradient(180deg, #57b970, #3fa65b);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+</style>
+
+{% endblock %}

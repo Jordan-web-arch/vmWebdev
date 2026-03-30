@@ -1,0 +1,211 @@
+{% block title %}Log in{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1 class="brand">LASTIMOSO<br><span>CATERING</span></h1>
+        <p class="subtitle">LOGIN</p>
+
+        {% if error %}
+            <div class="error-box">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        <form method="post" action="{{ path('app_login') }}" class="auth-form">
+            <input
+                type="email"
+                name="_username"
+                value="{{ last_username }}"
+                placeholder="Email"
+                required
+                autofocus
+                autocomplete="username"
+            >
+
+            <div class="password-group">
+                <input
+                    type="password"
+                    name="_password"
+                    id="loginPassword"
+                    placeholder="Password"
+                    required
+                    autocomplete="current-password"
+                >
+                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)" aria-label="Show password">Show</button>
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <div class="remember-me">
+                <label>
+                    <input type="checkbox" name="_remember_me">
+                    Remember me
+                </label>
+            </div>
+
+            <button class="btn-submit" type="submit">LOGIN</button>
+        </form>
+
+        <p class="login-link">
+            Don't have an account?
+            <a href="{{ path('app_register') }}">Sign up</a>
+        </p>
+
+        <a href="{{ path('app_landing') }}" class="back-icon" aria-label="Back to landing page">&larr;</a>
+    </div>
+</div>
+
+<style>
+.auth-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e9eff2, #dbe5ea);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.auth-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    padding: 2.4rem 2.2rem;
+    border-radius: 24px;
+    width: 380px;
+    max-width: 100%;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(15, 30, 45, 0.16);
+    border: 1px solid #d4dee5;
+}
+
+.brand {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0;
+    color: #1b2c3f;
+}
+
+.brand span {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-weight: 700;
+    margin-bottom: 1.4rem;
+    color: #425567;
+}
+
+.error-box {
+    background: #e46e61;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+}
+
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="text"] {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid #bcc9d3;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.password-group {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.password-group input {
+    width: 100%;
+    padding-right: 58px;
+    margin-bottom: 0;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #1f4b66;
+    border: none;
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.remember-me {
+    text-align: left;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.btn-submit {
+    width: 100%;
+    background: linear-gradient(180deg, #55b770, #3ea65b);
+    border: none;
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-link {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.login-link a {
+    color: #1b2c3f;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.back-icon {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #c8d4dc;
+    background: #edf3f7;
+    color: #224760;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+</style>
+
+<script>
+function togglePassword(id, el) {
+    const input = document.getElementById(id);
+    if (!input) {
+        return;
+    }
+
+    if (input.type === "password") {
+        input.type = "text";
+        el.textContent = "Hide";
+        el.setAttribute("aria-label", "Hide password");
+    } else {
+        input.type = "password";
+        el.textContent = "Show";
+        el.setAttribute("aria-label", "Show password");
+    }
+}
+</script>
+{% endblock %}

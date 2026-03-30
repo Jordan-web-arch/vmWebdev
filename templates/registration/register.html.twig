@@ -1,0 +1,209 @@
+
+{% block title %}Sign Up{% endblock %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1 class="brand">LASTIMOSO<br><span>CATERING</span></h1>
+        <p class="subtitle">SIGN UP</p>
+
+        {{ form_start(registrationForm, {'attr': {'class': 'auth-form', 'autocomplete': 'off'}}) }}
+
+            {{ form_widget(registrationForm.username, {
+                'attr': {'placeholder': 'Email', 'autocomplete': 'off'}
+            }) }}
+
+            <div class="password-group">
+                {{ form_widget(registrationForm.plainPassword.first, {
+                    'attr': {
+                        'placeholder': 'Password',
+                        'id': 'password',
+                        'autocomplete': 'off'
+                    }
+                }) }}
+                <button type="button" class="toggle-password" onclick="togglePassword('password', this)" aria-label="Show password">👁</button>
+            </div>
+
+            {# <small class="password-hint">
+                Must be 8 or more characters and contain at least 1 number & 1 special character
+            </small> #}
+
+            <div class="password-group">
+                {{ form_widget(registrationForm.plainPassword.second, {
+                    'attr': {
+                        'placeholder': 'Confirm Password',
+                        'id': 'confirmPassword',
+                        'autocomplete': 'off'
+                    }
+                }) }}
+                <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)" aria-label="Show password">👁</button>
+            </div>
+
+            <button class="btn-submit">Sign Up</button>
+
+        {{ form_end(registrationForm) }}
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{{ path('app_login') }}">Log in</a>
+        </p>
+
+        <a href="{{ path('app_landing') }}" class="back-icon" aria-label="Back to landing page">←</a>
+    </div>
+</div>
+
+<style>
+/* ===== Background ===== */
+.auth-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg,  #83ddce, #77d5c5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== Card ===== */
+.auth-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    padding: 3rem 2.5rem;
+    border-radius: 30px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* ===== Branding ===== */
+.brand {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 0;
+}
+.brand span {
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== Form ===== */
+.auth-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #999;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+/* ===== Password Group ===== */
+.password-group {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #333;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.password-hint {
+    font-size: 0.75rem;
+    color: #b94a40;
+    display: block;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+/* ===== Button ===== */
+.btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg,  #83ddce, #77d5c5);
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+/* ===== Login Link ===== */
+.login-link {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.login-link a {
+    color: #000;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.back-icon {
+    position: absolute;
+    left: 18px;
+    bottom: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.45);
+    color: #0a4a46;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.back-icon:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+</style>
+
+<script>
+function togglePassword(id, el) {
+    const groups = Array.from(document.querySelectorAll('.password-group'));
+    const inputs = groups
+        .map(group => group.querySelector('input'))
+        .filter(Boolean);
+    const toggles = groups
+        .map(group => group.querySelector('.toggle-password'))
+        .filter(Boolean);
+
+    if (inputs.length === 0) {
+        return;
+    }
+
+    const shouldShow = inputs.some(input => input.type === "password");
+
+    inputs.forEach(input => {
+        input.type = shouldShow ? "text" : "password";
+    });
+
+    toggles.forEach(toggle => {
+        toggle.textContent = shouldShow ? "🙈" : "👁";
+        toggle.setAttribute('aria-label', shouldShow ? 'Hide password' : 'Show password');
+    });
+}
+</script>
+{% endblock %}
+

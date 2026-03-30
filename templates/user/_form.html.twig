@@ -1,0 +1,28 @@
+{{ form_start(form) }}
+<div>
+    {{ form_label(form.username) }}
+    {{ form_widget(form.username) }}
+    {{ form_errors(form.username) }}
+</div>
+
+<div class="dropdown">
+    {{ form_label(form.roles) }}
+    <div class="dropbtn">Select Roles ▼</div>
+    <div class="dropdown-content">
+        {% for choice in form.roles.vars.choices %}
+            <label>
+                <input type="checkbox" name="form[roles][]" value="{{ choice.value }}" {% if choice.value in form.roles.vars.value %}checked{% endif %}>
+                {{ choice.label }}
+            </label>
+        {% endfor %}
+    </div>
+</div>
+
+<div>
+    {{ form_label(form.plainPassword) }}
+    {{ form_widget(form.plainPassword) }}
+    {{ form_errors(form.plainPassword) }}
+</div>
+
+<button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

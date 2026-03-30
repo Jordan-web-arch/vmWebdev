@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Menu{% endblock %}
+
+{% block body %}
+<h1>Edit Menu</h1>
+
+{{ include('menus/_form.html.twig', {'button_label': 'Update Menu'}) }}
+
+<a href="{{ path('app_menus_index') }}">Back to list</a>
+
+{{ include('menus/_delete_form.html.twig') }}
+{% endblock %}

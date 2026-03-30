@@ -1,0 +1,173 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    <nav class="dashboard-navbar">
+        <div class="navbar-brand"><i class="fa-solid fa-utensils"></i> Lastimoso Catering</div>
+        <ul class="navbar-links">
+            <li class="profile-menu">
+                <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ path('app_logout') }}">Logout</a></li>
+                    <li><a href="{{ path('app_login', {'change_account': 1}) }}">Change Account</a></li>
+                    <li><a href="{{ path('app_profile') }}">Profile Settings</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-content">
+        <h1>You Login As, {{ app.user ? app.user.username : 'Admin' }}!</h1>
+        <p>Here’s an overview of your catering business performance.</p>
+
+        <div class="dashboard-stats">
+            {% if 'ROLE_ADMIN' in app.user.roles %}
+                <div class="stat-card">
+                    <h2>Total Customers</h2>
+                    <p>{{ totalCustomers ?? 0 }}</p>
+                </div>
+                <div class="stat-card">
+                    <h2>Total Menus</h2>
+                    <p>{{ totalMenus ?? 0 }}</p>
+                </div>
+                <div class="stat-card">
+                    <h2>Total Bookings</h2>
+                    <p>{{ totalBookings ?? 0 }}</p>
+                </div>
+                <div class="stat-card">
+                    <h2>Revenue</h2>
+                    <p>PHP {{ totalRevenue ?? '0.00' }}</p>
+                </div>
+            {% else %}
+                <p>You have limited access. Contact admin for full dashboard view.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.dashboard-wrapper {
+    background: #edf1f3;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.dashboard-navbar {
+    background: linear-gradient(135deg, #8be1d2, #77d5c5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.dashboard-navbar .navbar-brand {
+    color: #10212d;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.dashboard-navbar .navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.profile-menu {
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-icon {
+    font-size: 1.2rem;
+    color: #10212d;
+    padding: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 110%;
+    background: white;
+    border-radius: 10px;
+    list-style: none;
+    min-width: 170px;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.dropdown-menu li {
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 14px;
+    color: #2d3436;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.dropdown-menu li a:hover {
+    background: #f2f6f8;
+}
+
+.profile-menu:hover .dropdown-menu {
+    display: block;
+}
+
+.dashboard-content h1 {
+    color: #2d3436;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-content p {
+    color: #5d6a76;
+    margin-bottom: 2rem;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #d7e0e6;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #0f766e;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2d3436;
+}
+</style>
+{% endblock %}

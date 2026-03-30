@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: jord123
+      MYSQL_DATABASE: JordCateringDB
+      MYSQL_USER: idol
+      MYSQL_PASSWORD: 7890
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - jordscatering_default
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: idol
+      PMA_PASSWORD: 7890
+    ports:
+      - "8084:80"
+    depends_on:
+      - mysql
+    networks:
+      - jordscatering_default
+
+  app:
+    image: php:8.2-cli
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "php -S 0.0.0.0:8000 -t public"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+    networks:
+      - jordscatering_default
+
+volumes:
+  mysql_data:
+
+networks:
+  jordscatering_default:
+    driver: bridge

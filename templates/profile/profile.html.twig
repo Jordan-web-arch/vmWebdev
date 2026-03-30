@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block body %}
+<h1 class="page-title">Profile</h1>
+
+<div class="panel" style="max-width: 760px;">
+    {% for message in app.flashes('success') %}
+        <div style="margin-bottom: 10px; color: #157347; font-weight: 600;">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div style="margin-bottom: 10px; color: #b02a37; font-weight: 600;">{{ message }}</div>
+    {% endfor %}
+
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Password:</strong> ******</p>
+    <p><strong>Role:</strong> {{ user.roles|join(', ') }}</p>
+
+    <div class="actions" style="margin-top: 12px;">
+        <a href="{{ path('app_profile_change_password_form') }}" class="btn btn-primary">Change Password</a>
+        <a href="{{ path('app_dashboard') }}" class="btn btn-warning">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

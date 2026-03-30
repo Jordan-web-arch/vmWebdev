@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Lastimoso Catering{% endblock %}</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <style>
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                display: flex;
+                background: #edf1f3;
+            }
+
+            .sidebar {
+                width: 230px;
+                height: 100vh;
+                background: linear-gradient(180deg, #101c29, #172738);
+                color: #dfe6e9;
+                display: flex;
+                flex-direction: column;
+                padding-top: 1.5rem;
+                box-shadow: 2px 0 12px rgba(0, 0, 0, 0.18);
+                position: fixed;
+            }
+
+            .sidebar-title {
+                text-align: center;
+                padding: 0.7rem;
+                background: linear-gradient(135deg, #1a2f45, #0f1f2f);
+                border-radius: 8px;
+                margin: 0 1rem 1.5rem 1rem;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+            }
+
+            .sidebar-logo {
+                width: 100%;
+                height: auto;
+                display: block;
+                border-radius: 14px;
+            }
+
+            .nav-links {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                flex-grow: 1;
+            }
+
+            .nav-links li {
+                margin-bottom: 0.45rem;
+            }
+
+            .nav-links a {
+                color: #d3dde5;
+                text-decoration: none;
+                padding: 0.75rem 1.2rem;
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                transition: all 0.25s ease;
+                border-radius: 6px;
+                margin: 0 0.35rem;
+            }
+
+            .nav-links a:hover {
+                background: rgba(130, 219, 204, 0.15);
+                color: #ffffff;
+            }
+
+            .nav-links a.active {
+                background: linear-gradient(90deg, #8be1d2, #77d5c5);
+                color: #10212d;
+                font-weight: 600;
+            }
+
+            .nav-links i {
+                width: 20px;
+                text-align: center;
+            }
+
+            .main-content {
+                flex-grow: 1;
+                margin-left: 230px;
+                padding: 2rem;
+            }
+
+            footer {
+                text-align: center;
+                color: #5b6570;
+                font-size: 0.9rem;
+                margin-top: 2rem;
+            }
+        </style>
+        {% block head %}{% endblock %}
+    </head>
+    <body>
+        <aside class="sidebar">
+            <div class="sidebar-title">
+                <img src="{{ asset('images/lastimoso-logo.png') }}" alt="Lastimoso Catering" class="sidebar-logo">
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="{{ path('app_dashboard') }}"
+                       class="{% if app.request.attributes.get('_route') starts with 'app_dashboard' %}active{% endif %}">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_bookings_index') }}"
+                       class="{% if app.request.attributes.get('_route') starts with 'app_bookings' %}active{% endif %}">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Bookings
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_menus_index') }}"
+                       class="{% if app.request.attributes.get('_route') starts with 'app_menus' %}active{% endif %}">
+                        <i class="fa-solid fa-utensils"></i>
+                        Menus
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_customers_index') }}"
+                       class="{% if app.request.attributes.get('_route') starts with 'app_customers' %}active{% endif %}">
+                        <i class="fa-solid fa-user-group"></i>
+                        Customers
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_user_index') }}"
+                       class="{% if app.request.attributes.get('_route') starts with 'app_user' %}active{% endif %}">
+                        <i class="fa-solid fa-users-gear"></i>
+                        Users
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app_activity_logs') }}"
+                       class="{% if app.request.attributes.get('_route') starts with 'app_activity_logs' %}active{% endif %}">
+                        <i class="fa-solid fa-list-check"></i>
+                        Activity Logs
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            {% block body %}{% endblock %}
+            <footer>&copy; {{ "now"|date("Y") }} Lastimoso Catering - All rights reserved.</footer>
+        </main>
+        {% block javascripts %}{% endblock %}
+    </body>
+</html>

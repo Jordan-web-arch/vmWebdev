@@ -1,0 +1,188 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Menus{% endblock %}
+
+{% block head %}
+<style>
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .header-section h1 {
+        font-size: 28px;
+        color: #2c3e50;
+        font-weight: 700;
+    }
+
+    .btn-create {
+        background: linear-gradient(180deg, #57b970, #3fa65b);
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .filter-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        flex: 1;
+        position: relative;
+    }
+
+    .search-box input {
+        width: 95%;
+        padding: 10px 40px 10px 15px;
+        border: 1px solid #d5dee3;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    .search-box::after {
+        content: "🔍";
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 18px;
+        color: #888;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    table thead {
+        background: linear-gradient(90deg, #83ddce, #77d5c5);
+        color: #11212d;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #e7edf0;
+        font-size: 14px;
+    }
+
+    .actions a, .actions button {
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        color: white;
+        margin-right: 6px;
+        font-size: 13px;
+        border: none;
+    }
+
+    .actions .btn-show {
+        background-color: #d85c4f;
+    }
+
+    .actions .btn-edit {
+        background-color: #f3b24a;
+        color: #212529;
+    }
+
+    .actions .btn-view {
+        background-color: #3c95d8;
+    }
+
+    .no-records {
+        text-align: center;
+        padding: 20px;
+        color: #888;
+        font-style: italic;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="header-section">
+        <h1>Menus</h1>
+        <a href="{{ path('app_menus_new') }}" class="btn-create">+ Add Menu</a>
+    </div>
+
+    <div class="filter-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by menu name, type, or ID...">
+        </div>
+    </div>
+
+    <table id="menusTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Menu ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Items</th>
+                <th>Dietary Options</th>
+                <th>Price/Person</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for menu in menuses %}
+            <tr>
+                <td>{{ menu.id }}</td>
+                <td>{{ menu.menuId }}</td>
+                <td>{{ menu.menuName }}</td>
+                <td>{{ menu.menuType }}</td>
+                <td>{{ menu.items }}</td>
+                <td>{{ menu.dietaryOptions }}</td>
+                <td>₱{{ menu.pricePerPerson|number_format(2, '.', ',') }}</td>
+                <td>{{ menu.createdAt ? menu.createdAt|date('Y-m-d') : '' }}</td>
+                <td class="actions">
+                    <form method="post" action="{{ path('app_menus_delete', {'id': menu.id}) }}" style="display:inline;" onsubmit="return confirm('Delete this menu?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ menu.id) }}">
+                        <button type="submit" class="btn-show">Delete</button>
+                    </form>
+                    <a href="{{ path('app_menus_edit', {'id': menu.id}) }}" class="btn-edit">Edit</a>
+                    <a href="{{ path('app_menus_show', {'id': menu.id}) }}" class="btn-view">Show</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9" class="no-records">No menus found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.getElementById("searchInput").addEventListener("keyup", function() {
+        const filter = this.value.toLowerCase();
+        const rows = document.querySelectorAll("#menusTable tbody tr");
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(filter) ? "" : "none";
+        });
+    });
+</script>
+{% endblock %}

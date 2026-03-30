@@ -1,0 +1,150 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Menu Details{% endblock %}
+
+{% block head %}
+<style>
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .header-section h1 {
+        font-size: 26px;
+        color: #2c3e50;
+        font-weight: 700;
+    }
+
+    .btn-back {
+        background-color: #7f8c8d;
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: background 0.3s;
+    }
+
+    .btn-back:hover {
+        background-color: #636e72;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 25px;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+        color: #34495e;
+        width: 35%;
+        font-weight: 600;
+    }
+
+    td {
+        color: #2c3e50;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .btn-edit {
+        background-color: #3c95d8;
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+    }
+
+    .btn-edit:hover {
+        background-color: #2f78ac;
+    }
+
+    .btn-delete {
+        background-color: #d85c4f;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .btn-delete:hover {
+        background-color: #b94a40;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="header-section">
+        <h1>Menu Details</h1>
+        <a href="{{ path('app_menus_index') }}" class="btn-back">← Back to List</a>
+    </div>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>ID</th>
+                <td>{{ menu.id }}</td>
+            </tr>
+            <tr>
+                <th>Menu ID</th>
+                <td>{{ menu.menuId }}</td>
+            </tr>
+            <tr>
+                <th>Menu Name</th>
+                <td>{{ menu.menuName }}</td>
+            </tr>
+            <tr>
+                <th>Menu Type</th>
+                <td>{{ menu.menuType }}</td>
+            </tr>
+            <tr>
+                <th>Items</th>
+                <td>{{ menu.items }}</td>
+            </tr>
+            <tr>
+                <th>Dietary Options</th>
+                <td>{{ menu.dietaryOptions }}</td>
+            </tr>
+            <tr>
+                <th>Price per Person</th>
+                <td>₱{{ menu.pricePerPerson }}</td>
+            </tr>
+            <tr>
+                <th>Created At</th>
+                <td>{{ menu.createdAt ? menu.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a href="{{ path('app_menus_edit', {'id': menu.id}) }}" class="btn-edit">✏️ Edit</a>
+        {{ include('menus/_delete_form.html.twig', { 'attr': {'class': 'inline-form'} }) }}
+
+    </div>
+</div>
+{% endblock %}
+

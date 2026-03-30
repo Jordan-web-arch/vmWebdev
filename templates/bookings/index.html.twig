@@ -1,0 +1,237 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bookings Management{% endblock %}
+
+{% block head %}
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #ffffff;
+        padding: 20px 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        color: #2c3e50;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .btn-add {
+        background-color: #3c95d8;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .filters {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        background: #fff;
+        padding: 15px 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-bottom: 25px;
+    }
+
+    .filters input,
+    .filters select {
+        padding: 10px 14px;
+        border: 1px solid #cdd6dc;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        flex: 1;
+        min-width: 200px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    th, td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid #e5ecef;
+    }
+
+    thead {
+        background: linear-gradient(90deg, #83ddce, #77d5c5);
+        color: #10212d;
+    }
+
+    tbody tr:hover {
+        background-color: #edf7f5;
+    }
+
+    .status {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+
+    .status-confirmed {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .status-cancelled {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn {
+        text-decoration: none;
+        font-size: 0.85rem;
+        padding: 6px 12px;
+        border-radius: 6px;
+        color: white;
+        border: none;
+    }
+
+    .btn-view {
+        background-color: #d85c4f;
+    }
+
+    .btn-edit {
+        background-color: #f3b24a;
+        color: #212529;
+    }
+
+    .btn-show {
+        background-color: #3c95d8;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #7f8c8d;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1>Bookings</h1>
+        <a href="{{ path('app_bookings_new') }}" class="btn-add">+ New Booking</a>
+    </div>
+
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search bookings...">
+        <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+        <select id="eventTypeFilter">
+            <option value="">All Event Types</option>
+            <option value="wedding">Wedding</option>
+            <option value="conference">Conference</option>
+            <option value="party">Party</option>
+            <option value="meeting">Meeting</option>
+        </select>
+    </div>
+
+    <table id="bookingTable">
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Event Type</th>
+                <th>Event Date</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+                <tr>
+                    <td><strong>{{ booking.bookingId }}</strong></td>
+                    <td data-event-type="{{ booking.eventType|lower }}">{{ booking.eventType }}</td>
+                    <td>{{ booking.eventDate ? booking.eventDate|date('Y-m-d') : '' }}</td>
+                    <td>{{ booking.eventLocation }}</td>
+                    <td>
+                        <span class="status status-{{ booking.status|lower }}">{{ booking.status }}</span>
+                    </td>
+                    <td>{{ booking.createdAt ? booking.createdAt|date('Y-m-d H:i') : '' }}</td>
+                    <td>
+                        <div class="actions">
+                            <form method="post" action="{{ path('app_bookings_delete', {'id': booking.id}) }}" style="display:inline;" onsubmit="return confirm('Delete this booking?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ booking.id) }}">
+                                <button type="submit" class="btn btn-view">Delete</button>
+                            </form>
+                            <a href="{{ path('app_bookings_edit', {'id': booking.id}) }}" class="btn btn-edit">Edit</a>
+                            <a href="{{ path('app_bookings_show', {'id': booking.id}) }}" class="btn btn-show">Show</a>
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <p>No bookings found. Create a new one to get started.</p>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const eventTypeFilter = document.getElementById('eventTypeFilter');
+        const tableRows = document.querySelectorAll('#bookingTable tbody tr');
+
+        function filterTable() {
+            const searchValue = searchInput.value.toLowerCase();
+            const statusValue = statusFilter.value;
+            const eventTypeValue = eventTypeFilter.value.trim().toLowerCase();
+
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const status = row.querySelector('.status')?.textContent.toLowerCase();
+                const eventType = (row.querySelector('[data-event-type]')?.dataset.eventType || '').trim().toLowerCase();
+
+                const matchesSearch = text.includes(searchValue);
+                const matchesStatus = !statusValue || status === statusValue;
+                const matchesType = !eventTypeValue || eventType === eventTypeValue;
+
+                row.style.display = (matchesSearch && matchesStatus && matchesType) ? '' : 'none';
+            });
+        }
+
+        searchInput.addEventListener('input', filterTable);
+        statusFilter.addEventListener('change', filterTable);
+        eventTypeFilter.addEventListener('change', filterTable);
+    });
+</script>
+{% endblock %}

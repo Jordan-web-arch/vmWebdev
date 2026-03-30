@@ -1,0 +1,140 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Details{% endblock %}
+
+{% block body %}
+<div class="user-wrapper">
+    <div class="user-card">
+        <h2 class="user-title">User Details</h2>
+
+        <div class="user-info">
+            <div class="user-row">
+                <div class="label">ID</div>
+                <div class="value">{{ user.id }}</div>
+            </div>
+            <div class="user-row">
+                <div class="label">Email</div>
+                <div class="value">{{ user.email }}</div>
+            </div>
+            <div class="user-row">
+                <div class="label">Roles</div>
+                <div class="value">{{ user.roles ? user.roles|join(', ') : '' }}</div>
+            </div>
+            <div class="user-row">
+                <div class="label">Password</div>
+                <div class="value">******</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="{{ path('app_user_index') }}" class="btn btn-outline">Back to List</a>
+
+            {% set can_manage_user = 'ROLE_ADMIN' in app.user.roles
+                or (
+                    user.createdBy is not null
+                    and app.user.id == user.createdBy.id
+                    and ('ROLE_ADMIN' not in user.createdBy.roles)
+                )
+            %}
+
+            {% if can_manage_user %}
+                <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-primary">Edit</a>
+                {{ include('user/_delete_form.html.twig') }}
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.user-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #f8f9fa;
+    padding: 2rem;
+}
+
+.user-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.user-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #2d3436;
+    margin-bottom: 1rem;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.user-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.user-row .label {
+    font-weight: 500;
+    color: #83ddce;
+}
+
+.user-row .value {
+    font-weight: 500;
+    color: #2d3436;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    text-align: center;
+}
+
+/* PRIMARY BUTTON */
+.btn-primary {
+    background: #83ddce;
+    color: white;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+/* OUTLINE BUTTON */
+.btn-outline {
+    background: transparent;
+    color: #83ddce;
+    border: 2px solid #83ddce;
+}
+
+.btn-outline:hover {
+    background: #83ddce;
+    color: white;
+}
+</style>
+{% endblock %}
+

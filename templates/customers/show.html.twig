@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Customer Details{% endblock %}
+
+{% block head %}
+<style>
+    .container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .header-section h1 {
+        font-size: 26px;
+        color: #2c3e50;
+        font-weight: 700;
+    }
+
+    .btn-back {
+        background-color: #7f8c8d;
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: background 0.3s;
+    }
+
+    .btn-back:hover {
+        background-color: #636e72;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 25px;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+        color: #34495e;
+        width: 35%;
+        font-weight: 600;
+    }
+
+    td {
+        color: #2c3e50;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .btn-edit {
+        background-color: #3c95d8;
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+    }
+
+    .btn-edit:hover {
+        background-color: #2f78ac;
+    }
+
+    .btn-delete {
+        background-color: #d85c4f;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .btn-delete:hover {
+        background-color: #b94a40;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="header-section">
+        <h1>Customer Details</h1>
+        <a href="{{ path('app_customers_index') }}" class="btn-back">← Back to List</a>
+    </div>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>ID</th>
+                <td>{{ customer.id }}</td>
+            </tr>
+            <tr>
+                <th>Customer ID</th>
+                <td>{{ customer.customerId }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ customer.name }}</td>
+            </tr>
+            <tr>
+                <th>Contact Number</th>
+                <td>{{ customer.contactNumber }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ customer.email }}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{ customer.address }}</td>
+            </tr>
+            <tr>
+                <th>Customer Type</th>
+                <td>{{ customer.customerType }}</td>
+            </tr>
+            <tr>
+                <th>Created At</th>
+                <td>{{ customer.createdAt ? customer.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ customer.status }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a href="{{ path('app_customers_edit', {'id': customer.id}) }}" class="btn-edit">✏️ Edit</a>
+        {{ include('customers/_delete_form.html.twig', { 'attr': {'class': 'inline-form'} }) }}
+    </div>
+</div>
+{% endblock %}
+

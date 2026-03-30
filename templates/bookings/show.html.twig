@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking Details{% endblock %}
+
+{% block body %}
+<h1>Booking Details</h1>
+
+<table class="table">
+    <tbody>
+        <tr><th>Id</th><td>{{ booking.id }}</td></tr>
+        <tr><th>Booking ID</th><td>{{ booking.bookingId }}</td></tr>
+        <tr><th>Event Type</th><td>{{ booking.eventType }}</td></tr>
+        <tr><th>Event Date</th><td>{{ booking.eventDate ? booking.eventDate|date('Y-m-d H:i') : '' }}</td></tr>
+        <tr><th>Event Location</th><td>{{ booking.eventLocation }}</td></tr>
+        <tr><th>Status</th><td>{{ booking.status }}</td></tr>
+        <tr><th>Created At</th><td>{{ booking.createdAt ? booking.createdAt|date('Y-m-d H:i') : '' }}</td></tr>
+    </tbody>
+</table>
+
+<a href="{{ path('app_bookings_index') }}">Back to list</a>
+<a href="{{ path('app_bookings_edit', {'id': booking.id}) }}">Edit</a>
+{{ include('bookings/_delete_form.html.twig') }}
+{% endblock %}

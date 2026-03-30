@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activity Logs{% endblock %}
+
+{% block body %}
+<div class="logs-wrapper">
+    <h1 class="logs-title">Activity Logs</h1>
+
+    <div class="logs-card">
+        {% if logs is empty %}
+            <p class="empty-text">No activity logs found.</p>
+        {% else %}
+            <table class="logs-table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                        <th>Target Data</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                        <tr>
+                            <td>{{ log.userId }}</td>
+                            <td>{{ log.username }}</td>
+                            <td>
+                                <span class="role-badge">{{ log.role }}</span>
+                            </td>
+                            <td>
+                                <span class="action-badge">{{ log.action }}</span>
+                            </td>
+                            <td class="target-data">{{ log.targetData }}</td>
+                            <td>{{ log.createdAt|date('Y-m-d H:i:s') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.logs-wrapper {
+    padding: 2rem;
+    background: #edf1f3;
+    min-height: 100vh;
+}
+
+.logs-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d3436;
+    margin-bottom: 1.5rem;
+}
+
+.logs-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    overflow-x: auto;
+}
+
+.empty-text {
+    color: #636e72;
+    font-size: 1rem;
+}
+
+.logs-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.logs-table thead {
+    background: linear-gradient(90deg, #83ddce, #77d5c5);
+}
+
+.logs-table th {
+    color: #0f2230;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.logs-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e7edf0;
+    color: #2d3436;
+    font-size: 0.95rem;
+}
+
+.logs-table tbody tr:hover {
+    background: #eef8f6;
+}
+
+.role-badge {
+    background: #dff9f4;
+    color: #0f766e;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.action-badge {
+    background: #d6ecff;
+    color: #25639d;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.target-data {
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+</style>
+{% endblock %}

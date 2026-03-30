@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lastimoso Catering</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 0% 0%, #eef8fa 0%, #f7f8fa 28%, #f3f4f6 52%, #f7f8fa 74%, #e6f6f7 100%);
+            color: #354d63;
+        }
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid #dde7ee;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+        .top-nav .brand-mini {
+            position: absolute;
+            left: 1rem;
+            color: #355068;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .top-nav .nav-center {
+            display: flex;
+            gap: 0.7rem;
+        }
+        .top-nav .auth-actions {
+            position: absolute;
+            right: 1rem;
+            display: flex;
+            gap: 0.55rem;
+        }
+        .top-nav a {
+            text-decoration: none;
+            color: #3d556c;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+        .top-nav a:hover {
+            color: #54b7b7;
+            background: #eefbfb;
+        }
+        .top-nav a.active {
+            color: #fff;
+            background: linear-gradient(135deg, #7ed8d3, #63c6c3);
+            box-shadow: 0 10px 24px rgba(99, 198, 195, 0.35);
+        }
+        .top-nav .auth-actions a {
+            padding: 0.45rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        .top-nav .login-link {
+            color: #4cb0b1;
+            border: 1.5px solid #56bcbc;
+            background: #fff;
+        }
+        .top-nav .register-link {
+            color: #fff;
+            background: linear-gradient(135deg, #5fc3c0, #49b4b0);
+            border: 1.5px solid #56bcbc;
+        }
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .section-inner {
+            width: min(1020px, 100%);
+        }
+        .brand {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            color: #45abaa;
+            text-align: center;
+        }
+        .tagline {
+            font-size: 1.05rem;
+            color: #3d556c;
+            margin-bottom: 1.8rem;
+            text-align: center;
+        }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin: 0 0 1.4rem;
+        }
+        .btn {
+            text-decoration: none;
+            padding: 0.72rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #65c8c6, #4ab7b3);
+            color: #fff;
+        }
+        .btn-secondary {
+            border: 2px solid #57bcbc;
+            color: #4aaeb0;
+            background: #fff;
+        }
+        .scroll-btn {
+            display: inline-block;
+            margin-top: 0.5rem;
+            text-decoration: none;
+            color: #3b556d;
+            font-weight: 600;
+            border-bottom: 1px dashed #8fa4bb;
+        }
+        .title {
+            margin: 0 0 1rem;
+            font-size: 2rem;
+            color: #46adad;
+            text-align: center;
+        }
+        .subtitle {
+            margin: 0 0 1.4rem;
+            text-align: center;
+            color: #3f5870;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 14px rgba(45, 82, 110, 0.07);
+        }
+        .card h3 {
+            margin: 0 0 0.4rem;
+            font-size: 1.05rem;
+            color: #4caead;
+        }
+        .card p {
+            margin: 0;
+            color: #476177;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+        .back-top {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            background: linear-gradient(135deg, #68c9c7, #4db6b2);
+            color: #fff;
+            text-decoration: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            box-shadow: 0 8px 18px rgba(63, 115, 146, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="top"></div>
+    <nav class="top-nav">
+        <strong class="brand-mini">Lastimoso Catering</strong>
+        <div class="nav-center">
+            <a href="#home">Home</a>
+            <a href="#foods">Foods</a>
+            <a href="#events">Events</a>
+            <a href="#bookings">Bookings</a>
+        </div>
+        <div class="auth-actions">
+            <a href="{{ path('app_login') }}" class="login-link">Login</a>
+            <a href="{{ path('app_register') }}" class="register-link">Create Account</a>
+        </div>
+    </nav>
+
+    <section class="section" id="home">
+        <div class="section-inner">
+            <div class="brand">Lastimoso Catering</div>
+            <div class="tagline">Explore sample offers before logging in to manage bookings and operations.</div>
+            <p style="text-align:center;">
+                <a class="scroll-btn" href="#foods">Scroll Down ↓</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="foods">
+        <div class="section-inner">
+            <h2 class="title">Sample Catering Food</h2>
+            <p class="subtitle">Examples of dishes and menu packages we offer.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Classic Filipino Buffet</h3>
+                    <p>Lechon kawali, kare-kare, pancit canton, steamed rice, halo-halo cups.</p>
+                </article>
+                <article class="card">
+                    <h3>Premium Wedding Set</h3>
+                    <p>Herb-roasted chicken, seafood pasta, garden salad bar, dessert station.</p>
+                </article>
+                <article class="card">
+                    <h3>Corporate Lunch Pack</h3>
+                    <p>Grilled chicken rice bowl, fruit cup, bottled juice, and pastry add-on.</p>
+                </article>
+                <article class="card">
+                    <h3>Cocktail Bites</h3>
+                    <p>Mini sliders, spring rolls, bruschetta, skewers, and mocktail bar.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="events">
+        <div class="section-inner">
+            <h2 class="title">Event Types</h2>
+            <p class="subtitle">Common events handled by the catering team.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Wedding Reception</h3>
+                    <p>Full-service buffet with table setup, service crew, and timeline support.</p>
+                </article>
+                <article class="card">
+                    <h3>Birthday Celebration</h3>
+                    <p>Family-style or buffet service with themed food stations and kids options.</p>
+                </article>
+                <article class="card">
+                    <h3>Corporate Event</h3>
+                    <p>Lunch meetings, seminars, and product launches with efficient serving flow.</p>
+                </article>
+                <article class="card">
+                    <h3>Private Party</h3>
+                    <p>Custom food packages for home gatherings, anniversaries, and reunions.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="bookings">
+        <div class="section-inner">
+            <h2 class="title">Booking Packages</h2>
+            <p class="subtitle">Sample options to help clients choose quickly.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Basic Package</h3>
+                    <p>Up to 50 guests, 4 dishes, drinks, and standard setup.</p>
+                </article>
+                <article class="card">
+                    <h3>Standard Package</h3>
+                    <p>Up to 120 guests, 6 dishes, dessert, and service staff.</p>
+                </article>
+                <article class="card">
+                    <h3>Premium Package</h3>
+                    <p>Up to 250 guests, full buffet line, styling assistance, and coordinator.</p>
+                </article>
+                <article class="card">
+                    <h3>Custom Booking</h3>
+                    <p>Fully tailored menu and event plan based on budget and preferences.</p>
+                </article>
+            </div>
+            <p style="text-align:center; margin-top:1.2rem;">
+                <a href="{{ path('app_login') }}" class="btn btn-primary">Book via Account Login</a>
+            </p>
+        </div>
+    </section>
+
+    <a class="back-top" href="#top">↑</a>
+    <script>
+        const navLinks = document.querySelectorAll('.nav-center a');
+        const sections = document.querySelectorAll('#home, #foods, #events, #bookings');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach((link) => link.classList.remove('active'));
+                    const activeLink = document.querySelector('.nav-center a[href=\"#' + entry.target.id + '\"]');
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { threshold: 0.55 });
+
+        sections.forEach((section) => observer.observe(section));
+    </script>
+</body>
+</html>
+

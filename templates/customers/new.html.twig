@@ -1,0 +1,219 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Customer{% endblock %}
+
+{% block head %}
+<style>
+    .customer-page {
+        max-width: 980px;
+        margin: 0 auto;
+    }
+
+    .customer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.2rem;
+    }
+
+    .customer-title {
+        margin: 0;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #243447;
+    }
+
+    .customer-subtitle {
+        margin: 0.35rem 0 0;
+        color: #607489;
+        font-size: 0.95rem;
+    }
+
+    .back-link {
+        text-decoration: none;
+        font-weight: 600;
+        color: #83ddce;
+        border: 1.5px solid #83ddce;
+        padding: 0.55rem 0.95rem;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .customer-card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #e9eef4;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+    }
+
+    .customer-card-head {
+        padding: 1rem 1.3rem;
+        background: linear-gradient(135deg, #83ddce, #77d5c5);
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .customer-card-body {
+        padding: 1.4rem 1.3rem 1.2rem;
+        display: grid;
+        gap: 1rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+        color: #2f3f51;
+        font-size: 0.92rem;
+    }
+
+    .customer-input input,
+    .customer-input select,
+    .customer-input textarea {
+        width: 100%;
+        padding: 0.7rem 0.85rem;
+        border: 1.5px solid #d4dde7;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+        background: #fff;
+    }
+
+    .customer-input textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .customer-input input:focus,
+    .customer-input select:focus,
+    .customer-input textarea:focus {
+        outline: none;
+        border-color: #83ddce;
+        box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.15);
+    }
+
+    .form-error {
+        margin-top: 0.35rem;
+        font-size: 0.84rem;
+        color: #b94a40;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.65rem;
+        padding-top: 0.4rem;
+    }
+
+    .btn-submit {
+        border: none;
+        background: linear-gradient(135deg, #83ddce, #77d5c5);
+        color: #fff;
+        padding: 0.7rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+        .customer-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="customer-page">
+    <div class="customer-header">
+        <div>
+            <h1 class="customer-title">Create New Customer</h1>
+            <p class="customer-subtitle">Add customer profile information for bookings and follow-up.</p>
+        </div>
+        <a href="{{ path('app_customers_index') }}" class="back-link">Back to List</a>
+    </div>
+
+    <div class="customer-card">
+        <div class="customer-card-head">Customer Information</div>
+        {{ form_start(form) }}
+        <div class="customer-card-body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Customer ID</label>
+                    <div class="customer-input">{{ form_widget(form.customer_id) }}</div>
+                    <div class="form-error">{{ form_errors(form.customer_id) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <div class="customer-input">{{ form_widget(form.name) }}</div>
+                    <div class="form-error">{{ form_errors(form.name) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contact Number</label>
+                    <div class="customer-input">{{ form_widget(form.contact_number) }}</div>
+                    <div class="form-error">{{ form_errors(form.contact_number) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="customer-input">{{ form_widget(form.email) }}</div>
+                    <div class="form-error">{{ form_errors(form.email) }}</div>
+                </div>
+
+                <div class="form-group full">
+                    <label class="form-label">Address</label>
+                    <div class="customer-input">{{ form_widget(form.address) }}</div>
+                    <div class="form-error">{{ form_errors(form.address) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Customer Type</label>
+                    <div class="customer-input">{{ form_widget(form.customer_type) }}</div>
+                    <div class="form-error">{{ form_errors(form.customer_type) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <div class="customer-input">{{ form_widget(form.status) }}</div>
+                    <div class="form-error">{{ form_errors(form.status) }}</div>
+                </div>
+
+                <div class="form-group full">
+                    <label class="form-label">Created At</label>
+                    <div class="customer-input">{{ form_widget(form.created_at) }}</div>
+                    <div class="form-error">{{ form_errors(form.created_at) }}</div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Create Customer</button>
+            </div>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
+

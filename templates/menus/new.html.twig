@@ -1,0 +1,214 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Menu{% endblock %}
+
+{% block head %}
+<style>
+    .menu-page {
+        max-width: 980px;
+        margin: 0 auto;
+    }
+
+    .menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.2rem;
+    }
+
+    .menu-title {
+        margin: 0;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #243447;
+    }
+
+    .menu-subtitle {
+        margin: 0.35rem 0 0;
+        color: #607489;
+        font-size: 0.95rem;
+    }
+
+    .back-link {
+        text-decoration: none;
+        font-weight: 600;
+        color: #83ddce;
+        border: 1.5px solid #83ddce;
+        padding: 0.55rem 0.95rem;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .menu-card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #e9eef4;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+    }
+
+    .menu-card-head {
+        padding: 1rem 1.3rem;
+        background: linear-gradient(135deg, #83ddce, #77d5c5);
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .menu-card-body {
+        padding: 1.4rem 1.3rem 1.2rem;
+        display: grid;
+        gap: 1rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+        color: #2f3f51;
+        font-size: 0.92rem;
+    }
+
+    .menu-input input,
+    .menu-input select,
+    .menu-input textarea {
+        width: 100%;
+        padding: 0.7rem 0.85rem;
+        border: 1.5px solid #d4dde7;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+        background: #fff;
+    }
+
+    .menu-input textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .menu-input input:focus,
+    .menu-input select:focus,
+    .menu-input textarea:focus {
+        outline: none;
+        border-color: #83ddce;
+        box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.15);
+    }
+
+    .form-error {
+        margin-top: 0.35rem;
+        font-size: 0.84rem;
+        color: #b94a40;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.65rem;
+        padding-top: 0.4rem;
+    }
+
+    .btn-submit {
+        border: none;
+        background: linear-gradient(135deg, #83ddce, #77d5c5);
+        color: #fff;
+        padding: 0.7rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+        .menu-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="menu-page">
+    <div class="menu-header">
+        <div>
+            <h1 class="menu-title">Create New Menu</h1>
+            <p class="menu-subtitle">Add a complete menu package for events and bookings.</p>
+        </div>
+        <a href="{{ path('app_menus_index') }}" class="back-link">Back to List</a>
+    </div>
+
+    <div class="menu-card">
+        <div class="menu-card-head">Menu Information</div>
+
+        {{ form_start(form) }}
+        <div class="menu-card-body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Menu ID</label>
+                    <div class="menu-input">{{ form_widget(form.menu_id) }}</div>
+                    <div class="form-error">{{ form_errors(form.menu_id) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Menu Name</label>
+                    <div class="menu-input">{{ form_widget(form.menu_name) }}</div>
+                    <div class="form-error">{{ form_errors(form.menu_name) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Menu Type</label>
+                    <div class="menu-input">{{ form_widget(form.menu_type) }}</div>
+                    <div class="form-error">{{ form_errors(form.menu_type) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dietary Options</label>
+                    <div class="menu-input">{{ form_widget(form.dietary_options) }}</div>
+                    <div class="form-error">{{ form_errors(form.dietary_options) }}</div>
+                </div>
+
+                <div class="form-group full">
+                    <label class="form-label">Items</label>
+                    <div class="menu-input">{{ form_widget(form.items) }}</div>
+                    <div class="form-error">{{ form_errors(form.items) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Price Per Person</label>
+                    <div class="menu-input">{{ form_widget(form.price_per_person) }}</div>
+                    <div class="form-error">{{ form_errors(form.price_per_person) }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Created At</label>
+                    <div class="menu-input">{{ form_widget(form.created_at) }}</div>
+                    <div class="form-error">{{ form_errors(form.created_at) }}</div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Create Menu</button>
+            </div>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
+
